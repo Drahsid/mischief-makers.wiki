@@ -46,6 +46,13 @@ int32_t FooBar_Add(FooBar* this, FooBar* that) {
 }
 ```
 
+### Local Variable Naming
+For particular local variables, there are preferred names for consistency-sake. If there are multiple local variables that could have a name, you can derive a new name from the context.
+|Behavior|Name|
+|-|-|
+|Iterator|index|
+|Pointer-to Actor|actor|
+
 ## Indentation and Alignment
 An indent is 4 spaces.
 
@@ -66,13 +73,21 @@ void FooBar(void) {
 ```
 
 ## Braces
-Keep braces on the same line with a single space. else and else if go to a new-line.
+Keep braces on the same line with a single space. else and else if go to a new-line. Additionally, make sure that functions, and loops are not on one line unless empty.
 ```c
-if (foo) {
-}
-else if (bar) {
-}
-else {
+void Hello_World() {
+    uint16_t index;
+
+    if (foo) {
+    }
+    else if (bar) {
+    }
+    else {
+    }
+
+    for (index = 0; index < 10; index++) {
+        if (index == 2) continue;
+    }
 }
 ```
 
